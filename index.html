@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Something is waiting for you</title>
+<meta name="description" content="A birthday letter, made by hand.">
+<meta name="theme-color" content="#0e0a1d">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Caveat:wght@400;500;600&family=Manrope:wght@200;300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Caveat:wght@400;500;600&family=Manrope:wght@200;300;400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js"></script>
+<script defer src="script.js"></script>
+</head>
+
+<body class="is-locked">
+
+<a class="skip-link" href="#reveal">Skip to the beginning</a>
+
+<!-- Ambient sky: stars, bokeh, petals + per-section colour temperature layers -->
+<div id="sky" aria-hidden="true">
+  <canvas id="sky-canvas"></canvas>
+  <div id="tints"></div>
+  <div id="vignette"></div>
+</div>
+
+<canvas id="cursor-canvas" aria-hidden="true"></canvas>
+<div id="cursor-glow" aria-hidden="true"></div>
+
+<!-- Scroll progress, drawn as a constellation that fills in -->
+<nav id="constellation" aria-label="Jump to a section">
+  <svg id="constellation-svg" viewBox="0 0 24 300" preserveAspectRatio="none" aria-hidden="true">
+    <path id="constellation-track" d="" fill="none"></path>
+    <path id="constellation-fill" d="" fill="none"></path>
+  </svg>
+  <ul id="constellation-nodes"></ul>
+</nav>
+
+<button id="sound-toggle" type="button" aria-pressed="false" hidden>
+  <span class="sound-toggle__icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/>
+      <path class="sound-wave" d="M15.6 9.2a4 4 0 0 1 0 5.6"/>
+      <path class="sound-wave" d="M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/>
+      <path class="sound-slash" d="M16 9l6 6m0-6l-6 6"/>
+    </svg>
+  </span>
+  <span class="sound-toggle__label" id="sound-toggle-label">Sound off</span>
+</button>
+
+<!-- ─── Beat 1 · the locked door ─────────────────────────────────────────── -->
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title" aria-describedby="gate-hint">
+  <div class="gate__inner">
+    <p class="gate__eyebrow" id="gate-eyebrow">For you</p>
+    <h1 class="gate__title" id="gate-title">Something is waiting for you.</h1>
+
+    <button id="gate-button" class="gate__button" type="button" aria-describedby="gate-hint">
+      <span class="gate__ring" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <circle class="gate__ring-track" cx="60" cy="60" r="54" fill="none"/>
+          <circle id="gate-ring-fill" class="gate__ring-fill" cx="60" cy="60" r="54" fill="none"
+                  transform="rotate(-90 60 60)"/>
+        </svg>
+      </span>
+
+      <span class="gate__heart" aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <defs>
+            <linearGradient id="heartGrad" x1="0" y1="0" x2="0.6" y2="1">
+              <stop offset="0%" stop-color="#ffe9f1"/>
+              <stop offset="45%" stop-color="#f7bcd2"/>
+              <stop offset="100%" stop-color="#c9a6f0"/>
+            </linearGradient>
+            <clipPath id="clipLeft"><rect x="-2" y="-2" width="52" height="104"/></clipPath>
+            <clipPath id="clipRight"><rect x="50" y="-2" width="52" height="104"/></clipPath>
+          </defs>
+          <g clip-path="url(#clipLeft)"><g class="gate__half" data-half="l">
+            <path d="M50 88C20 66 4 47 4 31 4 16 16 6 29 6c9 0 17 5 21 13 4-8 12-13 21-13 13 0 25 10 25 25 0 16-16 35-46 57Z" fill="url(#heartGrad)"/>
+          </g></g>
+          <g clip-path="url(#clipRight)"><g class="gate__half" data-half="r">
+            <path d="M50 88C20 66 4 47 4 31 4 16 16 6 29 6c9 0 17 5 21 13 4-8 12-13 21-13 13 0 25 10 25 25 0 16-16 35-46 57Z" fill="url(#heartGrad)"/>
+          </g></g>
+          <path id="gate-crack" d="M50 10 46 27l7 13-6 15 6 13-3 18" fill="none" stroke="#fffaf0" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="gate__burst" aria-hidden="true"></span>
+      <span class="sr-only">Press and hold to open your gift</span>
+    </button>
+
+    <p class="gate__hint" id="gate-hint"><span class="gate__hint-key">press and hold</span></p>
+  </div>
+</div>
+
+<main id="main" inert>
+
+  <!-- ─── Beat 2 · the reveal ────────────────────────────────────────────── -->
+  <section id="reveal" class="beat beat--reveal" aria-labelledby="reveal-title" data-tint="#1b1030" data-nav="Hello">
+    <div class="reveal__stage">
+      <svg class="reveal__numeral" viewBox="0 0 400 220" aria-hidden="true">
+        <text id="reveal-21" x="200" y="176" text-anchor="middle">20</text>
+      </svg>
+      <p class="reveal__greeting" id="reveal-greeting"></p>
+      <h1 class="reveal__name" id="reveal-title" aria-label=""></h1>
+      <p class="reveal__sub">turns <span class="reveal__sub-age">twenty</span> today</p>
+      <p class="reveal__scroll" aria-hidden="true"><span></span>keep going</p>
+    </div>
+  </section>
+
+  <!-- ─── Beat 3 · countdown of a life ───────────────────────────────────── -->
+  <section id="life" class="beat beat--life" aria-labelledby="life-title" data-tint="#20123a" data-nav="Your life so far">
+    <div class="wrap">
+      <h2 class="beat__title" id="life-title">You have been here for</h2>
+      <ul class="life__grid">
+        <li class="life__stat glass tilt">
+          <span class="life__num" data-count="days">0</span>
+          <span class="life__label">days of being you</span>
+        </li>
+        <li class="life__stat glass tilt">
+          <span class="life__num" data-count="hours">0</span>
+          <span class="life__label">hours of daylight and lamplight</span>
+        </li>
+        <li class="life__stat glass tilt">
+          <span class="life__num" data-count="breaths">0</span>
+          <span class="life__label">breaths in and out</span>
+        </li>
+        <li class="life__stat life__stat--heart glass tilt">
+          <span class="life__num" data-count="beats">0</span>
+          <span class="life__label">heartbeats <span class="life__heart" aria-hidden="true">&#9825;</span></span>
+          <span class="life__live" id="life-live-note">still counting</span>
+        </li>
+      </ul>
+      <p class="life__line">and every single one of them made you who you are.</p>
+    </div>
+  </section>
+
+  <!-- ─── Beat 4 · the cake ──────────────────────────────────────────────── -->
+  <section id="cake" class="beat beat--cake" aria-labelledby="cake-title" data-tint="#26143c" data-nav="The cake">
+    <div class="wrap">
+      <h2 class="beat__title" id="cake-title">Twenty candles</h2>
+      <p class="beat__lede" id="cake-lede">Every one of them lit for you. Blow them out.</p>
+
+      <div class="cake__stage">
+        <canvas id="smoke-canvas" aria-hidden="true"></canvas>
+        <div class="cake__glow" aria-hidden="true"></div>
+        <div class="cake" role="img" aria-label="A three tier birthday cake with twenty lit candles">
+          <div class="cake__candles" id="candles"></div>
+          <div class="cake__tier cake__tier--top"><span class="cake__drip" aria-hidden="true"></span></div>
+          <div class="cake__tier cake__tier--mid"><span class="cake__drip" aria-hidden="true"></span></div>
+          <div class="cake__tier cake__tier--base"><span class="cake__drip" aria-hidden="true"></span></div>
+          <div class="cake__plate" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="cake__controls">
+        <button id="mic-button" class="btn btn--ghost magnetic" type="button">
+          Let me really blow them out
+        </button>
+        <button id="blow-button" class="btn magnetic" type="button">or tap to blow</button>
+        <div class="mic-meter" id="mic-meter" hidden>
+          <span class="mic-meter__label">listening</span>
+          <span class="mic-meter__track"><span class="mic-meter__fill" id="mic-meter-fill"></span></span>
+        </div>
+          <p class="cake__status" id="cake-status" role="status" aria-live="polite">20 candles still lit</p>
+      </div>
+
+      <p class="cake__wish" id="cake-wish" hidden></p>
+    </div>
+  </section>
+
+  <!-- ─── Beat 5 · the memory wall ───────────────────────────────────────── -->
+  <section id="memories" class="beat beat--memories" aria-labelledby="memories-title" data-tint="#2b1636" data-nav="Memories">
+    <div class="wrap">
+      <h2 class="beat__title" id="memories-title">A pile of favourite days</h2>
+      <p class="beat__lede">Throw them around. Pick one up.</p>
+    </div>
+    <div class="memories__stage" id="memories-stage">
+      <div class="memories__floor" id="polaroids"></div>
+    </div>
+    <div class="wrap memories__actions">
+      <button id="scatter-button" class="btn btn--ghost magnetic" type="button">Scatter them again</button>
+    </div>
+  </section>
+
+  <!-- ─── Beat 6 · twenty things ─────────────────────────────────────────── -->
+  <section id="things" class="beat beat--things" aria-labelledby="things-title" data-tint="#301a3c" data-nav="20 things">
+    <div class="things__head">
+      <div class="wrap">
+        <h2 class="beat__title" id="things-title">20 reasons you are unforgettable</h2>
+        <p class="beat__lede">A little index of the things that make you, you.</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <ol class="things__list" id="things-list"></ol>
+    </div>
+  </section>
+
+  <!-- ─── Beat 7 · the gifts ─────────────────────────────────────────────── -->
+  <section id="gifts" class="beat beat--gifts" aria-labelledby="gifts-title" data-tint="#2a1533" data-nav="Gifts">
+    <div class="wrap">
+      <h2 class="beat__title" id="gifts-title">Four things to unwrap</h2>
+      <p class="beat__lede">They are not the expensive kind.</p>
+      <div class="gifts__grid" id="gifts-grid"></div>
+      <div class="gifts__bonus" id="gifts-bonus" hidden aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ─── Beat 8 · the letter ────────────────────────────────────────────── -->
+  <section id="letter" class="beat beat--letter" aria-labelledby="letter-title" data-tint="#241534" data-nav="The letter">
+    <div class="wrap">
+      <h2 class="beat__title sr-only" id="letter-title">A letter for you</h2>
+
+      <div class="letter">
+        <div class="letter__sheet" id="letter-paper">
+          <p class="letter__salutation" id="letter-salutation"></p>
+          <div class="letter__body" id="letter-body"></div>
+          <p class="letter__signoff">
+            <span class="letter__signoff-line">always,</span>
+            <span class="letter__signature" id="letter-signature"></span>
+            <svg class="letter__flourish" viewBox="0 0 200 30" aria-hidden="true">
+              <path id="letter-flourish-path" d="M4 20c26-16 54 6 80-2s44-14 62-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </p>
+        </div>
+
+        <div class="envelope" id="envelope" aria-hidden="true">
+          <div class="envelope__back"></div>
+          <div class="envelope__front"></div>
+          <div class="envelope__flap"></div>
+          <div class="envelope__seal" id="envelope-seal">
+            <span class="envelope__seal-half" data-half="l"></span>
+            <span class="envelope__seal-half" data-half="r"></span>
+          </div>
+          <p class="envelope__nudge" id="envelope-nudge">open it</p>
+        </div>
+      </div>
+
+      <div class="letter__controls">
+        <button id="letter-skip" class="btn btn--ghost magnetic" type="button" hidden>Show it all at once</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Beat 9 · make a wish ───────────────────────────────────────────── -->
+  <section id="wish" class="beat beat--wish" aria-labelledby="wish-title" data-tint="#100b24" data-nav="Make a wish">
+    <div class="wrap">
+      <h2 class="beat__title" id="wish-title">There is still one thing left.</h2>
+      <p class="beat__lede" id="wish-lede">Catch the star.</p>
+
+      <div class="wish__sky" id="wish-sky">
+        <button id="shooting-star" class="shooting-star" type="button">
+          <span class="shooting-star__head" aria-hidden="true"></span>
+          <span class="shooting-star__tail" aria-hidden="true"></span>
+          <span class="sr-only">Catch the shooting star and make a wish</span>
+        </button>
+        <div class="wish__bloom" id="wish-bloom" aria-hidden="true"></div>
+      </div>
+
+      <button id="wish-fallback" class="btn magnetic" type="button">Make a wish</button>
+
+      <div class="wish__panel" id="wish-panel" hidden>
+        <p class="wish__final" id="wish-final"></p>
+        <form class="wish__form" id="wish-form">
+          <label class="wish__label" for="wish-input">Write it down. Nobody sees this but you &mdash; it stays on this device.</label>
+          <div class="wish__field">
+            <input id="wish-input" class="wish__input" type="text" maxlength="140" autocomplete="off"
+                   placeholder="I wish&hellip;">
+            <button class="btn btn--small magnetic" type="submit">Send it up</button>
+          </div>
+        </form>
+        <p class="wish__kept" id="wish-kept" hidden></p>
+      </div>
+    </div>
+    <div class="balloons" id="balloons" aria-hidden="true"></div>
+    <div class="lanterns" id="lanterns" aria-hidden="true"></div>
+  </section>
+
+  <footer class="footer">
+    <p class="footer__line">made by hand, on purpose, for you.</p>
+    <p class="footer__from" id="footer-from"></p>
+  </footer>
+</main>
+
+<!-- Enlarged polaroid -->
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+  <div class="lightbox__backdrop" data-close></div>
+  <figure class="lightbox__figure">
+    <img id="lightbox-image" src="" alt="">
+    <figcaption id="lightbox-caption" class="lightbox__caption"></figcaption>
+  </figure>
+  <button id="lightbox-close" class="lightbox__close" type="button">
+    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+  </button>
+</div>
+
+<noscript>
+  <div class="noscript">
+    <p>This one needs JavaScript to unfold. Turn it on and reload, and it will all be here.</p>
+  </div>
+</noscript>
+
+</body>
+</html>

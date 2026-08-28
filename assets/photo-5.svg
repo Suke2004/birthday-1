@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" width="900" height="1100" role="img" aria-label="Placeholder artwork">
+  <defs>
+  <linearGradient id="g4" x1="0" y1="0" x2=".35" y2="1">
+  <stop offset="0%" stop-color="#bfe0f0"/>
+  <stop offset="52%" stop-color="#9db6e8"/>
+  <stop offset="100%" stop-color="#1f2b48"/>
+  </linearGradient>
+  <radialGradient id="v4" cx="50%" cy="42%" r="76%">
+  <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+  <stop offset="100%" stop-color="#000" stop-opacity=".34"/>
+  </radialGradient>
+  </defs>
+  <rect width="900" height="1100" fill="url(#g4)"/>
+  <circle cx="1.6" cy="55.3" r="3.47" fill="#fffaf0" opacity="0.47"/><circle cx="667.4" cy="308.9" r="1.93" fill="#fffaf0" opacity="0.27"/><circle cx="112.1" cy="449.2" r="2.86" fill="#fffaf0" opacity="0.72"/><circle cx="579.0" cy="507.2" r="3.02" fill="#fffaf0" opacity="0.29"/><circle cx="291.6" cy="555.4" r="2.81" fill="#fffaf0" opacity="0.71"/><circle cx="238.0" cy="615.2" r="1.33" fill="#fffaf0" opacity="0.63"/><circle cx="2.6" cy="357.4" r="1.74" fill="#fffaf0" opacity="0.56"/><circle cx="842.3" cy="762.8" r="1.37" fill="#fffaf0" opacity="0.52"/><circle cx="1.9" cy="387.8" r="2.65" fill="#fffaf0" opacity="0.57"/><circle cx="731.8" cy="132.0" r="0.95" fill="#fffaf0" opacity="0.69"/><circle cx="536.0" cy="113.7" r="2.74" fill="#fffaf0" opacity="0.54"/><circle cx="887.0" cy="50.4" r="2.44" fill="#fffaf0" opacity="0.56"/><circle cx="242.0" cy="354.0" r="1.93" fill="#fffaf0" opacity="0.60"/><circle cx="493.3" cy="597.5" r="1.93" fill="#fffaf0" opacity="0.73"/><circle cx="468.3" cy="302.6" r="3.33" fill="#fffaf0" opacity="0.48"/><circle cx="835.5" cy="395.7" r="1.16" fill="#fffaf0" opacity="0.55"/><circle cx="43.1" cy="133.7" r="3.03" fill="#fffaf0" opacity="0.28"/><circle cx="410.3" cy="236.4" r="2.61" fill="#fffaf0" opacity="0.79"/><circle cx="211.6" cy="755.3" r="1.09" fill="#fffaf0" opacity="0.64"/><circle cx="860.9" cy="54.3" r="1.67" fill="#fffaf0" opacity="0.38"/><circle cx="852.9" cy="559.0" r="2.22" fill="#fffaf0" opacity="0.34"/><circle cx="794.4" cy="102.2" r="2.73" fill="#fffaf0" opacity="0.44"/><circle cx="792.2" cy="296.6" r="2.29" fill="#fffaf0" opacity="0.67"/><circle cx="516.9" cy="343.3" r="2.55" fill="#fffaf0" opacity="0.83"/><circle cx="62.9" cy="771.3" r="2.25" fill="#fffaf0" opacity="0.73"/><circle cx="669.8" cy="324.5" r="2.13" fill="#fffaf0" opacity="0.50"/><circle cx="874.9" cy="265.9" r="1.76" fill="#fffaf0" opacity="0.43"/><circle cx="102.1" cy="130.0" r="1.25" fill="#fffaf0" opacity="0.47"/><circle cx="506.7" cy="675.6" r="1.14" fill="#fffaf0" opacity="0.30"/><circle cx="277.8" cy="14.3" r="3.37" fill="#fffaf0" opacity="0.74"/><circle cx="98.0" cy="541.7" r="2.62" fill="#fffaf0" opacity="0.59"/><circle cx="845.7" cy="689.1" r="1.62" fill="#fffaf0" opacity="0.26"/><circle cx="880.2" cy="139.6" r="0.96" fill="#fffaf0" opacity="0.31"/><circle cx="201.6" cy="457.4" r="1.59" fill="#fffaf0" opacity="0.66"/><circle cx="398.5" cy="479.0" r="2.90" fill="#fffaf0" opacity="0.77"/><circle cx="372.6" cy="115.1" r="3.26" fill="#fffaf0" opacity="0.69"/><circle cx="279.4" cy="267.3" r="1.79" fill="#fffaf0" opacity="0.76"/><circle cx="647.9" cy="761.7" r="2.33" fill="#fffaf0" opacity="0.49"/><circle cx="767.5" cy="115.9" r="2.34" fill="#fffaf0" opacity="0.29"/><circle cx="3.0" cy="734.2" r="1.89" fill="#fffaf0" opacity="0.54"/><circle cx="695.7" cy="230.8" r="1.00" fill="#fffaf0" opacity="0.80"/><circle cx="243.8" cy="213.7" r="1.57" fill="#fffaf0" opacity="0.48"/><circle cx="355.1" cy="537.9" r="3.48" fill="#fffaf0" opacity="0.69"/><circle cx="333.3" cy="669.9" r="2.73" fill="#fffaf0" opacity="0.69"/><circle cx="833.1" cy="680.5" r="1.10" fill="#fffaf0" opacity="0.62"/><circle cx="220.4" cy="759.0" r="2.92" fill="#fffaf0" opacity="0.79"/>
+  <circle cx="270" cy="264" r="86" fill="#f6fbff" opacity=".85"/>
+  <circle cx="270" cy="264" r="150" fill="#f6fbff" opacity=".12"/>
+  <path d="M0 814 C 234 682, 378 880, 900 748 L 900 1100 L 0 1100 Z" fill="#000" opacity=".16"/>
+  <path d="M0 913 C 270 814, 540 990, 900 869 L 900 1100 L 0 1100 Z" fill="#000" opacity=".22"/>
+  <rect width="900" height="1100" fill="url(#v4)"/>
+  <text x="450" y="1026" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif"
+  font-size="34" letter-spacing="14" fill="#fff8ec" opacity=".62">PHOTO 5</text>
+  <text x="450" y="1066" text-anchor="middle" font-family="Georgia, serif"
+  font-size="21" letter-spacing="5" fill="#fff8ec" opacity=".34">your picture goes here</text>
+</svg>

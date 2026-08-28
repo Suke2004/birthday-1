@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" width="900" height="1100" role="img" aria-label="Placeholder artwork">
+  <defs>
+  <linearGradient id="g6" x1="0" y1="0" x2=".35" y2="1">
+  <stop offset="0%" stop-color="#e7d6fb"/>
+  <stop offset="52%" stop-color="#bda3ee"/>
+  <stop offset="100%" stop-color="#2a1a44"/>
+  </linearGradient>
+  <radialGradient id="v6" cx="50%" cy="42%" r="76%">
+  <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+  <stop offset="100%" stop-color="#000" stop-opacity=".34"/>
+  </radialGradient>
+  </defs>
+  <rect width="900" height="1100" fill="url(#g6)"/>
+  <circle cx="2.0" cy="178.4" r="3.07" fill="#fffaf0" opacity="0.73"/><circle cx="695.8" cy="764.6" r="1.72" fill="#fffaf0" opacity="0.32"/><circle cx="216.8" cy="410.3" r="2.28" fill="#fffaf0" opacity="0.85"/><circle cx="146.9" cy="620.9" r="1.24" fill="#fffaf0" opacity="0.79"/><circle cx="841.7" cy="141.4" r="2.22" fill="#fffaf0" opacity="0.80"/><circle cx="133.7" cy="282.5" r="2.67" fill="#fffaf0" opacity="0.44"/><circle cx="418.7" cy="95.7" r="0.97" fill="#fffaf0" opacity="0.29"/><circle cx="655.0" cy="346.1" r="2.51" fill="#fffaf0" opacity="0.67"/><circle cx="246.8" cy="342.5" r="1.71" fill="#fffaf0" opacity="0.78"/><circle cx="33.0" cy="50.8" r="2.11" fill="#fffaf0" opacity="0.48"/><circle cx="820.8" cy="48.9" r="2.23" fill="#fffaf0" opacity="0.37"/><circle cx="341.8" cy="451.5" r="2.86" fill="#fffaf0" opacity="0.47"/><circle cx="159.2" cy="399.5" r="3.29" fill="#fffaf0" opacity="0.37"/><circle cx="261.1" cy="632.5" r="2.65" fill="#fffaf0" opacity="0.32"/><circle cx="616.0" cy="29.1" r="1.70" fill="#fffaf0" opacity="0.33"/><circle cx="15.1" cy="617.7" r="1.19" fill="#fffaf0" opacity="0.42"/><circle cx="197.7" cy="630.0" r="1.73" fill="#fffaf0" opacity="0.66"/><circle cx="195.6" cy="689.8" r="2.72" fill="#fffaf0" opacity="0.68"/><circle cx="372.7" cy="483.4" r="3.29" fill="#fffaf0" opacity="0.51"/><circle cx="267.6" cy="137.6" r="2.22" fill="#fffaf0" opacity="0.83"/><circle cx="245.1" cy="378.9" r="2.18" fill="#fffaf0" opacity="0.75"/><circle cx="642.5" cy="127.3" r="1.81" fill="#fffaf0" opacity="0.42"/><circle cx="761.9" cy="369.0" r="3.48" fill="#fffaf0" opacity="0.66"/><circle cx="303.6" cy="203.1" r="1.64" fill="#fffaf0" opacity="0.50"/><circle cx="557.0" cy="116.8" r="1.46" fill="#fffaf0" opacity="0.58"/><circle cx="51.3" cy="333.1" r="1.63" fill="#fffaf0" opacity="0.53"/><circle cx="452.5" cy="616.4" r="1.11" fill="#fffaf0" opacity="0.46"/><circle cx="224.4" cy="55.3" r="1.85" fill="#fffaf0" opacity="0.71"/><circle cx="852.5" cy="62.3" r="3.06" fill="#fffaf0" opacity="0.43"/><circle cx="192.8" cy="165.3" r="1.58" fill="#fffaf0" opacity="0.80"/><circle cx="675.2" cy="561.1" r="3.11" fill="#fffaf0" opacity="0.40"/><circle cx="545.4" cy="696.1" r="2.00" fill="#fffaf0" opacity="0.79"/><circle cx="174.2" cy="684.0" r="0.95" fill="#fffaf0" opacity="0.57"/><circle cx="490.3" cy="650.2" r="1.38" fill="#fffaf0" opacity="0.69"/><circle cx="384.0" cy="595.5" r="1.35" fill="#fffaf0" opacity="0.43"/><circle cx="0.7" cy="301.5" r="1.91" fill="#fffaf0" opacity="0.81"/><circle cx="247.8" cy="539.3" r="1.25" fill="#fffaf0" opacity="0.77"/><circle cx="316.6" cy="197.7" r="1.73" fill="#fffaf0" opacity="0.84"/><circle cx="600.0" cy="420.8" r="1.80" fill="#fffaf0" opacity="0.30"/><circle cx="773.6" cy="241.4" r="3.30" fill="#fffaf0" opacity="0.41"/><circle cx="125.3" cy="657.5" r="1.36" fill="#fffaf0" opacity="0.56"/><circle cx="27.2" cy="137.5" r="2.72" fill="#fffaf0" opacity="0.37"/><circle cx="124.9" cy="93.9" r="1.23" fill="#fffaf0" opacity="0.63"/><circle cx="76.6" cy="714.5" r="1.19" fill="#fffaf0" opacity="0.48"/><circle cx="553.7" cy="186.9" r="2.54" fill="#fffaf0" opacity="0.76"/><circle cx="823.8" cy="0.8" r="3.32" fill="#fffaf0" opacity="0.65"/>
+  <circle cx="594" cy="220" r="118" fill="#fff6ea" opacity=".9"/>
+  <circle cx="594" cy="220" r="180" fill="#fff6ea" opacity=".13"/>
+  <circle cx="558" cy="194" r="22" fill="#000" opacity=".05"/>
+  <circle cx="639" cy="242" r="15" fill="#000" opacity=".04"/>
+  <rect width="900" height="1100" fill="url(#v6)"/>
+  <text x="450" y="1026" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif"
+  font-size="34" letter-spacing="14" fill="#fff8ec" opacity=".62">PHOTO 7</text>
+  <text x="450" y="1066" text-anchor="middle" font-family="Georgia, serif"
+  font-size="21" letter-spacing="5" fill="#fff8ec" opacity=".34">your picture goes here</text>
+</svg>
